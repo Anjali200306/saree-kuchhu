@@ -5,7 +5,7 @@ import heroBg from '../assets/hero-bg.jpg';
 const Home = () => {
   return (
     <>
-      {/* ===== FULL-SCREEN HERO (unchanged) ===== */}
+      {/* ===== FULL-SCREEN HERO ===== */}
       <section
         className="relative min-h-screen flex items-center bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: `url(${heroBg})` }}
@@ -45,7 +45,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ===== STATS SECTION (unchanged) ===== */}
+      {/* ===== STATS SECTION ===== */}
       <section className="py-16 bg-white">
         <div className="container mx-auto px-4 md:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
@@ -69,7 +69,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ===== ENHANCED FEATURED COLLECTIONS ===== */}
+      {/* ===== FEATURED COLLECTIONS WITH CORRECT PATHS ===== */}
       <section className="py-20 bg-gradient-to-b from-gold-pale/30 to-white">
         <div className="container mx-auto px-4 md:px-8">
           <div className="text-center max-w-3xl mx-auto mb-14">
@@ -83,10 +83,27 @@ const Home = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {/* Card 1 – Bridal */}
+            {/* Bridal */}
             <div className="group relative bg-white rounded-2xl shadow-sm hover:shadow-2xl transition duration-300 overflow-hidden border border-gold/10 hover:border-gold/30">
-              <div className="h-48 bg-gradient-to-br from-rose-100 to-rose-50 flex items-center justify-center text-7xl group-hover:scale-105 transition duration-300">
-                👰
+              <div className="h-64 overflow-hidden bg-gold-pale relative">
+                <img
+                  src="/images/bridal_bridal/BRD001.jpeg"
+                  alt="Bridal Collection"
+                  className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                  onError={(e) => {
+                    e.target.onerror = null;
+                    e.target.src = '';
+                    e.target.className = 'w-full h-full object-cover bg-gold-pale';
+                    const parent = e.target.parentElement;
+                    if (!parent.querySelector('.placeholder-icon')) {
+                      const div = document.createElement('div');
+                      div.className = 'placeholder-icon absolute inset-0 flex items-center justify-center text-6xl text-gray-300';
+                      div.textContent = '👰';
+                      parent.appendChild(div);
+                    }
+                    e.target.style.display = 'none';
+                  }}
+                />
               </div>
               <div className="p-6">
                 <h3 className="font-playfair text-2xl font-bold text-maroon">Bridal</h3>
@@ -101,10 +118,27 @@ const Home = () => {
               </div>
             </div>
 
-            {/* Card 2 – Custom Designs */}
+            {/* Custom */}
             <div className="group relative bg-white rounded-2xl shadow-sm hover:shadow-2xl transition duration-300 overflow-hidden border border-gold/10 hover:border-gold/30">
-              <div className="h-48 bg-gradient-to-br from-purple-100 to-purple-50 flex items-center justify-center text-7xl group-hover:scale-105 transition duration-300">
-                🎨
+              <div className="h-64 overflow-hidden bg-gold-pale relative">
+                <img
+                  src="/images/custom_custom/CSM001.jpeg"
+                  alt="Custom Designs"
+                  className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                  onError={(e) => {
+                    e.target.onerror = null;
+                    e.target.src = '';
+                    e.target.className = 'w-full h-full object-cover bg-gold-pale';
+                    const parent = e.target.parentElement;
+                    if (!parent.querySelector('.placeholder-icon')) {
+                      const div = document.createElement('div');
+                      div.className = 'placeholder-icon absolute inset-0 flex items-center justify-center text-6xl text-gray-300';
+                      div.textContent = '🎨';
+                      parent.appendChild(div);
+                    }
+                    e.target.style.display = 'none';
+                  }}
+                />
               </div>
               <div className="p-6">
                 <h3 className="font-playfair text-2xl font-bold text-maroon">Custom Designs</h3>
@@ -119,10 +153,27 @@ const Home = () => {
               </div>
             </div>
 
-            {/* Card 3 – Daily Wear */}
+            {/* Daily */}
             <div className="group relative bg-white rounded-2xl shadow-sm hover:shadow-2xl transition duration-300 overflow-hidden border border-gold/10 hover:border-gold/30">
-              <div className="h-48 bg-gradient-to-br from-blue-100 to-blue-50 flex items-center justify-center text-7xl group-hover:scale-105 transition duration-300">
-                🧵
+              <div className="h-64 overflow-hidden bg-gold-pale relative">
+                <img
+                  src="/images/daily_daily/DLY001.jpeg"
+                  alt="Daily Wear"
+                  className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                  onError={(e) => {
+                    e.target.onerror = null;
+                    e.target.src = '';
+                    e.target.className = 'w-full h-full object-cover bg-gold-pale';
+                    const parent = e.target.parentElement;
+                    if (!parent.querySelector('.placeholder-icon')) {
+                      const div = document.createElement('div');
+                      div.className = 'placeholder-icon absolute inset-0 flex items-center justify-center text-6xl text-gray-300';
+                      div.textContent = '🧵';
+                      parent.appendChild(div);
+                    }
+                    e.target.style.display = 'none';
+                  }}
+                />
               </div>
               <div className="p-6">
                 <h3 className="font-playfair text-2xl font-bold text-maroon">Daily Wear</h3>
@@ -151,7 +202,6 @@ const Home = () => {
 
       {/* ===== ENHANCED TESTIMONIALS ===== */}
       <section className="py-20 bg-white relative overflow-hidden">
-        {/* Decorative background circles */}
         <div className="absolute top-0 left-0 w-72 h-72 bg-gold-pale/30 rounded-full -translate-x-1/2 -translate-y-1/2"></div>
         <div className="absolute bottom-0 right-0 w-96 h-96 bg-gold-pale/20 rounded-full translate-x-1/3 translate-y-1/3"></div>
 
@@ -191,17 +241,12 @@ const Home = () => {
                 key={i}
                 className="bg-white rounded-2xl p-8 shadow-md hover:shadow-2xl transition duration-300 border border-gold/10 hover:border-gold/30 relative"
               >
-                {/* Quote icon */}
                 <FaQuoteLeft className="text-gold/20 text-4xl absolute top-4 right-6" />
-
-                {/* Stars */}
                 <div className="text-yellow-400 text-xl mb-3">
                   {'★'.repeat(t.rating)}
                   {'☆'.repeat(5 - t.rating)}
                 </div>
-
                 <p className="text-gray-700 italic text-sm leading-relaxed">“{t.text}”</p>
-
                 <div className="mt-6 flex items-center gap-4">
                   <div className="w-12 h-12 rounded-full bg-gold-pale flex items-center justify-center text-maroon font-bold text-lg">
                     {t.initials}
@@ -217,7 +262,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ===== FINAL CTA (unchanged) ===== */}
+      {/* ===== FINAL CTA ===== */}
       <section className="py-16 bg-maroon text-white">
         <div className="container mx-auto px-4 md:px-8 text-center">
           <h2 className="font-playfair text-3xl md:text-4xl font-bold">
