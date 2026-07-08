@@ -1,54 +1,9 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { FaTimes, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
+import { getAllProducts, getProductsByCategory } from '../data/products.js';
 
 const categories = ['All', 'Bridal', 'Party Wear', 'Daily Wear', 'Custom Designs'];
-
-// ----- Folder and product mapping -----
-const categoryFolders = {
-  Bridal: 'bridal_bridal',
-  'Party Wear': 'party_party',
-  'Daily Wear': 'daily_daily',
-  'Custom Designs': 'custom_custom',
-};
-
-const productPrefixes = {
-  Bridal: 'BRD',
-  'Party Wear': 'PRT',
-  'Daily Wear': 'DLY',
-  'Custom Designs': 'CSM',
-};
-
-// Only generate a limited set for Bridal and Party
-const productRanges = {
-  Bridal: { start: 1, end: 16 },    // Only BRD001–BRD016
-  'Party Wear': { start: 1, end: 14 }, // Only PRT001–PRT014
-  'Daily Wear': { start: 1, end: 14 }, // Keep all 14
-  'Custom Designs': { start: 1, end: 10 }, // Keep all 10
-};
-
-const pad = (num, size = 3) => String(num).padStart(size, '0');
-
-// Generate all products dynamically
-const allProducts = [];
-Object.entries(productPrefixes).forEach(([category, prefix]) => {
-  const range = productRanges[category];
-  const folder = categoryFolders[category];
-  for (let i = range.start; i <= range.end; i++) {
-    const id = `${prefix}${pad(i)}`;
-    const images = [
-      `/images/${folder}/${id}.jpeg`,
-      `/images/${folder}/${id}zoom1.jpeg`,
-      `/images/${folder}/${id}zoom2.jpeg`,
-    ];
-    allProducts.push({
-      id,
-      category,
-      title: `${category} Design ${id}`,
-      images,
-    });
-  }
-});
 
 const Gallery = () => {
   const [searchParams] = useSearchParams();
@@ -60,10 +15,10 @@ const Gallery = () => {
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
-  // Filter products based on active category – show ALL, no pagination
+  // Filter based on active category
   const filtered = activeCategory === 'All'
-    ? allProducts
-    : allProducts.filter(p => p.category === activeCategory);
+    ? getAllProducts
+    : getProductsByCategory(activeCategory);
 
   const handleCategoryChange = (cat) => {
     setActiveCategory(cat);
@@ -166,7 +121,7 @@ const Gallery = () => {
         )}
       </div>
 
-      {/* ===== MODAL ===== */}
+      {/* ===== MODAL (unchanged) ===== */}
       {selectedProduct && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"

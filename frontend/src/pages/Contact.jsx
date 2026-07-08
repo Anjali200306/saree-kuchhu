@@ -1,82 +1,211 @@
 import { useState } from 'react';
-import axios from 'axios';
-import { FaWhatsapp, FaMapMarkerAlt, FaPhoneAlt, FaEnvelope } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
+import { FaWhatsapp, FaMapMarkerAlt, FaPhone, FaEnvelope, FaArrowRight } from 'react-icons/fa';
+import { getWhatsAppLink } from '../config/whatsapp';
 
 const Contact = () => {
-  const [form, setForm] = useState({ name: '', phone: '', email: '', occasion: '', message: '' });
-  const [status, setStatus] = useState({ type: '', msg: '' });
+  const [formData, setFormData] = useState({
+    name: '',
+    phone: '',
+    email: '',
+    occasion: '',
+    message: '',
+  });
   const [loading, setLoading] = useState(false);
 
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     setLoading(true);
-    setStatus({ type: '', msg: '' });
-    try {
-      const res = await axios.post('/api/contact', form);
-      setStatus({ type: 'success', msg: 'Message sent successfully! We\'ll get back to you soon.' });
-      setForm({ name: '', phone: '', email: '', occasion: '', message: '' });
-    } catch (error) {
-      setStatus({ type: 'error', msg: 'Something went wrong. Please try again later.' });
-    } finally {
-      setLoading(false);
-    }
+
+    // Build a structured message with all form fields
+    const inquiryMessage = `*New Inquiry from Saree Kuchhu Website*
+
+*Name:* ${formData.name}
+*Phone:* ${formData.phone}
+*Email:* ${formData.email}
+*Occasion:* ${formData.occasion}
+*Message:* ${formData.message}
+
+— This message was sent from the contact form.`;
+
+    // Open WhatsApp with the pre‑filled message
+    const waLink = getWhatsAppLink(inquiryMessage);
+    window.open(waLink, '_blank');
+
+    // Reset form and loading state (optional)
+    setFormData({ name: '', phone: '', email: '', occasion: '', message: '' });
+    setLoading(false);
   };
 
   return (
-    <div className="pt-28 pb-16">
-      <div className="container mx-auto px-4 md:px-8">
-        <h1 className="font-playfair text-4xl font-bold text-maroon text-center">Get in Touch</h1>
-        <p className="text-center text-gray-600 mt-2 max-w-2xl mx-auto">
-          We'd love to hear from you. Drop us a message or visit our studio to discuss your custom designs.
-        </p>
+    <div className="min-h-screen bg-gray-50 py-20">
+      <div className="container mx-auto px-4 md:px-8 max-w-6xl">
+        {/* Page Header */}
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <span className="text-gold text-sm font-semibold tracking-[0.2em] uppercase font-dancing">Get in Touch</span>
+          <h1 className="font-great-vibes text-4xl md:text-5xl font-bold text-maroon mt-2">
+            We’d Love to Hear from You
+          </h1>
+          <div className="flex justify-center mt-2">
+            <svg width="120" height="6" viewBox="0 0 120 6">
+              <path d="M10,3 Q30,1 60,3 T110,3" stroke="#b8860b" strokeWidth="2" fill="none" strokeDasharray="2,2" />
+            </svg>
+          </div>
+          <p className="text-gray-600 mt-4 text-lg font-light">
+            Drop us a message or visit our studio to discuss your custom designs.
+          </p>
+        </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12">
-          <div className="space-y-6">
-            <div className="bg-white p-6 rounded-2xl shadow-sm">
-              <h3 className="font-playfair text-2xl text-maroon">Contact Information</h3>
-              <div className="mt-4 space-y-4">
-                <div className="flex items-start gap-4"><FaMapMarkerAlt className="text-gold mt-1" /><div><p className="font-medium">Our Studio</p><p className="text-gray-500 text-sm">123 Silk Board Road, HSR Layout, Bangalore - 560102</p></div></div>
-                <div className="flex items-start gap-4"><FaPhoneAlt className="text-gold mt-1" /><div><p className="font-medium">Phone</p><p className="text-gray-500 text-sm">+91 98765 43210</p></div></div>
-                <div className="flex items-start gap-4"><FaEnvelope className="text-gold mt-1" /><div><p className="font-medium">Email</p><p className="text-gray-500 text-sm">hello@sareekuchhu.com</p></div></div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          {/* Left – Contact Info & Quick Chat */}
+          <div className="space-y-8">
+            <div className="bg-white rounded-2xl p-8 shadow-md border border-gold/10 hover:border-gold/30 transition">
+              <h2 className="font-playfair text-2xl font-bold text-maroon mb-6">Contact Information</h2>
+
+              <div className="space-y-4">
+                <div className="flex items-start gap-4">
+                  <div className="w-10 h-10 rounded-full bg-gold-pale/50 flex items-center justify-center text-maroon flex-shrink-0 mt-1">
+                    <FaMapMarkerAlt />
+                  </div>
+                  <div>
+                    <p className="font-medium text-gray-700">Our Studio</p>
+                    <p className="text-gray-500 text-sm">123 Silk Board Road, HSR Layout, Bangalore - 560102</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="w-10 h-10 rounded-full bg-gold-pale/50 flex items-center justify-center text-maroon flex-shrink-0">
+                    <FaPhone />
+                  </div>
+                  <div>
+                    <p className="font-medium text-gray-700">Phone</p>
+                    <p className="text-gray-500 text-sm">+91 86005 58578</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="w-10 h-10 rounded-full bg-gold-pale/50 flex items-center justify-center text-maroon flex-shrink-0">
+                    <FaEnvelope />
+                  </div>
+                  <div>
+                    <p className="font-medium text-gray-700">Email</p>
+                    <p className="text-gray-500 text-sm">hello@sareekuchhu.com</p>
+                  </div>
+                </div>
               </div>
-              <div className="mt-6">
-                <a href="https://wa.me/919876543210" target="_blank" className="inline-flex items-center gap-2 bg-[#25D366] text-white px-6 py-3 rounded-full font-semibold hover:bg-[#1da851] transition"><FaWhatsapp /> Quick Chat</a>
+
+              {/* Quick Chat – styled like Chat Now */}
+              <div className="mt-8 pt-6 border-t border-gold/10">
+                <a
+                  href={getWhatsAppLink('Hello! I\'d like to know more about your beautiful saree kuchhu designs.')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-[#25D366] text-white px-8 py-3.5 rounded-full font-semibold hover:bg-[#1DA851] transition shadow-lg hover:shadow-xl border border-white/30 hover:border-white"
+                >
+                  <FaWhatsapp className="text-lg" />
+                  Quick Chat
+                </a>
               </div>
+            </div>
+
+            {/* Decorative sketch corners */}
+            <div className="hidden lg:block relative">
+              <div className="absolute -top-4 -left-4 w-12 h-12 border-t-2 border-l-2 border-gold/20"></div>
+              <div className="absolute -bottom-4 -right-4 w-12 h-12 border-b-2 border-r-2 border-gold/20"></div>
             </div>
           </div>
 
-          <div className="bg-white p-6 md:p-8 rounded-2xl shadow-sm">
-            <h3 className="font-playfair text-2xl text-maroon mb-4">Send an Inquiry</h3>
-            {status.msg && (
-              <div className={`p-3 rounded-lg mb-4 ${status.type === 'success' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
-                {status.msg}
-              </div>
-            )}
+          {/* Right – Contact Form */}
+          <div className="bg-white rounded-2xl p-8 shadow-md border border-gold/10 hover:border-gold/30 transition relative">
+            <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-gold to-maroon rounded-t-2xl"></div>
+
+            <h2 className="font-playfair text-2xl font-bold text-maroon mb-6">Send an Inquiry</h2>
+
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700">Your Name</label>
-                <input type="text" name="name" value={form.name} onChange={handleChange} required className="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-maroon focus:border-maroon" placeholder="e.g. Priya Sharma" />
+                <label className="block text-sm font-medium text-gray-700 mb-1">Your Name</label>
+                <input
+                  type="text"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  required
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-gold focus:ring-2 focus:ring-gold/20 transition outline-none"
+                  placeholder="e.g., Anjali Bhaldee"
+                />
               </div>
+
               <div>
-                <label className="block text-sm font-medium text-gray-700">Phone Number</label>
-                <input type="tel" name="phone" value={form.phone} onChange={handleChange} required className="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-maroon focus:border-maroon" placeholder="+91 XXXXX XXXXX" />
+                <label className="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                <input
+                  type="tel"
+                  name="phone"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  required
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-gold focus:ring-2 focus:ring-gold/20 transition outline-none"
+                  placeholder="+91 80875 90597"
+                />
               </div>
+
               <div>
-                <label className="block text-sm font-medium text-gray-700">Email</label>
-                <input type="email" name="email" value={form.email} onChange={handleChange} required className="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-maroon focus:border-maroon" placeholder="you@example.com" />
+                <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                <input
+                  type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  required
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-gold focus:ring-2 focus:ring-gold/20 transition outline-none"
+                  placeholder="anjali@sigce.edu"
+                />
               </div>
+
               <div>
-                <label className="block text-sm font-medium text-gray-700">Occasion / Service Required</label>
-                <input type="text" name="occasion" value={form.occasion} onChange={handleChange} className="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-maroon focus:border-maroon" placeholder="e.g. Bridal Saree, Party Wear" />
+                <label className="block text-sm font-medium text-gray-700 mb-1">Occasion / Service Required</label>
+                <select
+                  name="occasion"
+                  value={formData.occasion}
+                  onChange={handleChange}
+                  required
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-gold focus:ring-2 focus:ring-gold/20 transition outline-none bg-white"
+                >
+                  <option value="">Select an occasion</option>
+                  <option value="Bridal">Bridal</option>
+                  <option value="Party Wear">Party Wear</option>
+                  <option value="Daily Wear">Daily Wear</option>
+                  <option value="Custom Designs">Custom Designs</option>
+                  <option value="Other">Other</option>
+                </select>
               </div>
+
               <div>
-                <label className="block text-sm font-medium text-gray-700">Message</label>
-                <textarea name="message" value={form.message} onChange={handleChange} rows="4" required className="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-maroon focus:border-maroon" placeholder="Tell us about your requirements, preferred colors, or design ideas..."></textarea>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                <textarea
+                  name="message"
+                  rows="4"
+                  value={formData.message}
+                  onChange={handleChange}
+                  required
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-gold focus:ring-2 focus:ring-gold/20 transition outline-none resize-none"
+                  placeholder="Tell us about your requirements..."
+                ></textarea>
               </div>
-              <button type="submit" disabled={loading} className="w-full bg-maroon text-white py-3 rounded-full font-semibold hover:bg-maroon-dark transition disabled:opacity-50">
-                {loading ? 'Sending...' : 'Send via WhatsApp & Email'}
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full bg-maroon text-white py-3.5 rounded-full font-semibold hover:bg-red-900 transition shadow-lg hover:shadow-xl border border-gold/30 hover:border-gold flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
+              >
+                {loading ? 'Opening WhatsApp...' : (
+                  <>
+                    Send via WhatsApp <FaWhatsapp className="text-lg" />
+                  </>
+                )}
               </button>
             </form>
           </div>
