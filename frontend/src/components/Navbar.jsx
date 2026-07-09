@@ -8,6 +8,10 @@ const Navbar = () => {
   const toggleMenu = () => setIsOpen(!isOpen);
   const closeMenu = () => setIsOpen(false);
 
+  // Updated Instagram handle (exact match from your screenshot)
+  const instagramUrl = 'https://instagram.com/tasselsbymaheshwarii';
+  const whatsappUrl = 'https://wa.me/918600558578?text=Hi%20Saree%20Kuchhu!';
+
   return (
     <nav className="fixed top-0 left-0 w-full z-50 bg-cream/90 backdrop-blur-md border-b border-gold/20">
       <div className="container mx-auto px-4 md:px-8 flex items-center justify-between h-20">
@@ -16,7 +20,7 @@ const Navbar = () => {
           Saree <span className="text-gold italic">Kuchhu</span>
         </Link>
 
-        {/* Desktop Menu – text-lg */}
+        {/* Desktop Menu */}
         <div className="hidden md:flex items-center gap-10 text-lg font-medium">
           <ul className="flex items-center gap-10">
             <li><NavLink to="/" className={({ isActive }) => isActive ? 'text-maroon' : 'hover:text-maroon transition'}>Home</NavLink></li>
@@ -29,7 +33,7 @@ const Navbar = () => {
           {/* Social Icons – Desktop */}
           <div className="flex items-center gap-4 ml-4 border-l border-gold/20 pl-4">
             <a
-              href="https://instagram.com/sareekuchhu"
+              href={instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="text-maroon hover:text-gold transition text-2xl"
@@ -38,7 +42,7 @@ const Navbar = () => {
               <FaInstagram />
             </a>
             <a
-              href="https://wa.me/919876543210?text=Hi%20Saree%20Kuchhu!"
+              href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="text-maroon hover:text-gold transition text-2xl"
@@ -55,7 +59,7 @@ const Navbar = () => {
         </button>
       </div>
 
-      {/* Mobile Menu – text-base (or text-lg if you want) */}
+      {/* Mobile Menu */}
       {isOpen && (
         <div className="md:hidden bg-cream border-b border-gold/20 px-4 py-6">
           <ul className="flex flex-col items-center gap-5 text-base font-medium">
@@ -67,7 +71,7 @@ const Navbar = () => {
             {/* Social Icons – Mobile */}
             <li className="flex gap-6 mt-2 text-2xl">
               <a
-                href="https://instagram.com/sareekuchhu"
+                href={instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-maroon hover:text-gold transition"
@@ -76,7 +80,7 @@ const Navbar = () => {
                 <FaInstagram />
               </a>
               <a
-                href="https://wa.me/919876543210?text=Hi%20Saree%20Kuchhu!"
+                href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-maroon hover:text-gold transition"
