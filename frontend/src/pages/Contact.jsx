@@ -143,7 +143,7 @@ const Contact = () => {
                   onChange={handleChange}
                   required
                   className="w-full px-4 py-3 rounded-xl border border-gold/30 focus:border-gold focus:ring-2 focus:ring-gold/20 transition outline-none bg-white/10 backdrop-blur-sm text-white placeholder-gray-400"
-                  placeholder="e.g., Anjali Bhaldee"
+                  placeholder="e.g.,Your Name"
                 />
               </div>
 
@@ -156,7 +156,7 @@ const Contact = () => {
                   onChange={handleChange}
                   required
                   className="w-full px-4 py-3 rounded-xl border border-gold/30 focus:border-gold focus:ring-2 focus:ring-gold/20 transition outline-none bg-white/10 backdrop-blur-sm text-white placeholder-gray-400"
-                  placeholder="+91 80875 90597"
+                  placeholder="+91 1234567890"
                 />
               </div>
 
@@ -169,7 +169,7 @@ const Contact = () => {
                   onChange={handleChange}
                   required
                   className="w-full px-4 py-3 rounded-xl border border-gold/30 focus:border-gold focus:ring-2 focus:ring-gold/20 transition outline-none bg-white/10 backdrop-blur-sm text-white placeholder-gray-400"
-                  placeholder="anjali@sigce.edu"
+                  placeholder="Your email"
                 />
               </div>
 
