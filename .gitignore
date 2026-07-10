@@ -1,0 +1,36 @@
+# Node modules
+**/node_modules/
+
+# Build folders
+**/dist/
+**/build/
+
+# Environment files
+**/.env
+**/.env.local
+**/.env.development.local
+**/.env.production.local
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+
+# Coverage
+coverage/
+
+# Vercel
+.vercel/
+
+# Misc
+*.tmp
+*.cache
