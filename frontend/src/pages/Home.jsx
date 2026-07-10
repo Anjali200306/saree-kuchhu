@@ -42,22 +42,22 @@ const CornerFlourish = ({ className = '' }) => (
 // Dummy reviews – always available as fallback
 const dummyReviews = [
   {
-    name: 'Priya S.',
+    name: 'Sadhana Inamdar.',
     text: 'The golden tassels perfectly matched my Kanjeevaram silk. The attention to detail is truly unmatched!',
     rating: 5,
-    initials: 'PS',
+    initials: 'SI',
   },
   {
-    name: 'Ananya M.',
+    name: 'Amruta Inamdar.',
     text: 'I loved the custom design they made for my reception saree. Very professional and delivered exactly on time.',
     rating: 5,
-    initials: 'AM',
+    initials: 'AI',
   },
   {
-    name: 'Deepa K.',
+    name: 'Neha Shah.',
     text: 'Such beautiful beadwork! It completely transformed my simple saree into a designer piece.',
     rating: 5,
-    initials: 'DK',
+    initials: 'NS',
   },
 ];
 
