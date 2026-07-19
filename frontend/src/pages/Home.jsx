@@ -157,6 +157,10 @@ const Home = () => {
               <br />
               <span className="text-yellow-300 italic">Tied with Love</span>
             </h1>
+
+<p className="text-xl md:text-2xl lg:text-3xl font-bold text-white/80 mt-4 drop-shadow-lg tracking-wide">
+  Rooted in South Indian heritage, crafted with love.
+</p>
             <p className="text-gray-200 text-lg md:text-xl max-w-2xl mx-auto mt-6 leading-relaxed font-light">
               Exquisite handmade saree kuchhu and beadwork for your most cherished moments.
               <br className="hidden md:block" />
